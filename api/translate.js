@@ -5,7 +5,7 @@
 // Ehtiyat yol: Google-un açarsız endpoint-i. Pulsuzdur, amma datacenter
 // IP-lərdən (Vercel daxil) tez-tez bloklanır, ona görə yalnız fallback-dır.
 
-const MODEL = 'claude-haiku-4-5-20251001';
+const MODEL = 'claude-haiku-5-5';
 
 const SYSTEM_PROMPT =
   'You are a translation engine. The user sends text inside <text> tags along with a ' +
@@ -26,6 +26,9 @@ async function translateWithClaude(text, target, apiKey) {
     body: JSON.stringify({
       model: MODEL,
       max_tokens: 2000,
+      // Tərcümə mexaniki işdir — düşünmə gecikmə və xərc artırır, fayda vermir.
+      thinking: { type: 'disabled' },
+      output_config: { effort: 'low' },
       system: SYSTEM_PROMPT,
       messages: [{
         role: 'user',
